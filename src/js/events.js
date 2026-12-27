@@ -29,6 +29,7 @@ export function setupEventListeners() {
     })
 
     modes.forEach((mode) => mode.addEventListener("click", switchModes));
+    setDefaultMode();
 
     document.addEventListener("keyup", (e) => {
         if (e.target.localName === "input") return;
@@ -41,12 +42,20 @@ export function setupEventListeners() {
     settingsModalApplyButton.addEventListener("click", handleSettingsFormSubmit);
 }
 
+function setActiveMode (mode) {
+    modes.forEach((mode) => mode.classList.remove("active"));
+    mode.classList.add("active");
+}
+
 function switchModes(event) {
     const secondsForMode = parseInt(event.target.dataset.time, 10);
-    modes.forEach((mode) => mode.classList.remove("active"));
-    event.target.classList.add("active");
+    setActiveMode(event.target);
     getStartedMessage.style.display = "none";
     timer(secondsForMode);
+}
+
+function setDefaultMode () {
+    setActiveMode(document.querySelector(".mode[data-lock-in]"));
 }
 
 function setupActiveToggleEvents (buttons) {
