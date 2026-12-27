@@ -2,7 +2,7 @@
 <html>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
 		<link rel="stylesheet" href="./src/css/style.css">
 		<title>Lock-in Study</title>
 	</head>
@@ -30,7 +30,6 @@
 		</div>
 
 		<div class="settings-modal__container" popover id="settings-modal">
-			
 			<div class="settings-modal__header">
 				<h3>Settings</h3>
 				<button class="settings-modal__close" popovertarget="settings-modal" popovertargetaction="hide">
@@ -62,28 +61,39 @@
 					</div>
 				</div>
 
-			<div class="settings-modal__row-wrap settings-modal__row-wrap--inline">
-				<h4>Font</h4>
-				<div class="settings-modal__inputs-wrap">
-					<button class="radio-btn font-sans-serif active" type="button" data-font="sans-serif" title="Poppins (sans-serif)">Aa</button>
-					<button class="radio-btn font-serif" type="button" data-font="serif" title="Aleo (serif)">Aa</button>
-					<button class="radio-btn font-mono" type="button" data-font="mono" title="JetBrains Mono (monospace)">Aa</button>
+				<div class="settings-modal__row-wrap settings-modal__row-wrap--inline">
+					<h4>Font</h4>
+					<div class="settings-modal__inputs-wrap">
+						<button class="radio-btn font-sans-serif active" type="button" data-font="sans-serif" title="Poppins (sans-serif)">Aa</button>
+						<button class="radio-btn font-serif" type="button" data-font="serif" title="Aleo (serif)">Aa</button>
+						<button class="radio-btn font-mono" type="button" data-font="mono" title="JetBrains Mono (monospace)">Aa</button>
+					</div>
 				</div>
-			</div>
 
-			<div class="settings-modal__row-wrap settings-modal__row-wrap--inline">
-				<h4>Accent Color</h4>
-				<div class="settings-modal__inputs-wrap">
-					<button class="radio-btn bg-red active" type="button" data-accent-color="red" title="red"></button>
-					<button class="radio-btn bg-cyan" type="button" data-accent-color="cyan" title="cyan"></button>
-					<button class="radio-btn bg-violet" type="button" data-accent-color="violet" title="violet"></button>
+				<div class="settings-modal__row-wrap settings-modal__row-wrap--inline">
+					<h4>Accent Color</h4>
+					<div class="settings-modal__inputs-wrap">
+						<button class="radio-btn bg-red active" type="button" data-accent-color="red" title="red"></button>
+						<button class="radio-btn bg-cyan" type="button" data-accent-color="cyan" title="cyan"></button>
+						<button class="radio-btn bg-violet" type="button" data-accent-color="violet" title="violet"></button>
+					</div>
 				</div>
-			</div>
 
-			<button class="settings-modal__btn">Apply</button>
+				<button class="settings-modal__btn">Apply</button>
+			</div>
 		</div>
 
-	<audio src="./assets/alarm-sound.mp3"></audio>
-
+		<div class="play-pause-btn__wrap">
+			<button type="button" class="play-pause-btn">
+				<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#d7d9ce" class="icon">
+					<path stroke-linecap="round" 
+						stroke-linejoin="round" 
+						d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" />
+				</svg>
+			</button>
+		</div>
+		
+		<audio src="./assets/alarm-sound.mp3"></audio>
+		<script src="./src/js/index.js" type="module"></script>
 	</body>
 </html>
