@@ -6,9 +6,9 @@
   --font-serif: "Aleo", serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  --color-red: rgb(250, 111, 113);
-  --color-cyan: rgb(112, 243, 248);
-  --color-violet: rgb(216, 129, 248);
+  --color-red: #ff0000;
+  --color-cyan: #00ffff;
+  --color-violet: #330066;
 }
 
 *::before,
@@ -31,8 +31,8 @@ body {
   align-items: center;
   min-height: 90vh;
   font-family: var(--font);
-  background-color: #1e2140;
-  color: #ffffff;
+  background: url("../../assets/background.jpg");
+  background-position: center;
 }
 
 label {
@@ -59,7 +59,7 @@ label {
 
 [data-accent-color].active {
   &::before {
-    content: url("../assets/check.svg");
+    content: url("../../assets/check.svg");
     position: absolute;
     transform: translate(-50%, -40%);
   }
@@ -76,8 +76,8 @@ label {
   margin: 2.5rem 0;
   text-align: center;
   border-radius: 50%;
-  background: #151932;
-  box-shadow: 50px 50px 82px #0e1021, -50px -50px 82px #1c2244;
+  background: #f0f0f099;
+  box-shadow: 20px 20px 82px #f0ffff99, -20px -20px 82px #f0ffff99;
 
   &::before {
     content: "";
@@ -144,11 +144,22 @@ main {
   text-align: center;
 }
 
+.modes {
+  margin-top: 2rem;
+  font-size: 1.8rem;
+  padding: 1.6rem 1rem;
+  background: #f0f0f099;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(150px);
+  border-radius: 10rem;
+}
+
 .mode {
   margin-right: 2em;
   text-decoration: none;
   font-weight: 400;
-  color: #484c67;
+  color: #0f0f0f;    
+  background-color: transparent;
   cursor: pointer;
   transition: all 300ms ease-out;
 
@@ -164,21 +175,42 @@ main {
   margin-right: 0;
 }
 
-.modes {
-  font-size: 1.8rem;
-  padding: 1.6rem 1rem;
-  background: #151932;
-  border-radius: 10rem;
-}
-
 .settings-btn__wrap {
   position: fixed;
   top: 2.5rem;
-  right: 5.5rem;
+  right: 2.5rem;
+  padding: 1rem 1rem;
+  background: #f0f0f099;
+  border-radius: 50%;
 
   & button {
+    width: 4rem;
+    height: 4rem;
+    padding: 0;
     border: 0;
+    border-radius: 50%;
     background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.settings-modal__header {
+  padding: 2rem 3rem;
+  border-bottom: 2px solid #eef1f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  & h3 {
+    font-size: 2.2rem;
+    font-weight: 600;
+  }
+
+  & button {
+    background-color: transparent;
+    border: 0;
   }
 }
 
@@ -295,6 +327,31 @@ main {
   &:hover {
     background-color: color-mix(in srgb, var(--color-accent) 85%, #000);
   }
+}
+
+.play-pause-btn__wrap {
+  margin-top: 2rem;
+  font-size: 1.8rem;
+  padding: 1rem 1rem;
+  background: #f0f0f099;
+  border-radius: 10rem;
+}
+
+.play-pause-btn {
+  color: #000000;
+  text-decoration: none;
+  font-weight: 400;  
+  cursor: pointer;
+  transition: all 300ms ease-out;
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @media screen and (max-width: 480px) {
